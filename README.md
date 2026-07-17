@@ -32,6 +32,47 @@ and RefInsight through a real browser (Playwright) and logs in as you.
 Credentials are read from environment variables only (never hardcoded,
 never committed, never logged). See `backend/.env.example`.
 
+## Getting Started
+
+### Prerequisites
+
+- Node.js 20+ and npm (CI runs Node 20; see `.github/workflows/backend-tests.yml`)
+- A Google Cloud project with OAuth 2.0 credentials, only if using the
+  calendar read-out feature (see `MANUAL_TODOS.md` A1)
+- Your own ArbiterSports and/or RefInsight account, only if using platform
+  write-back with `--apply` (dry-run needs no external login)
+- Playwright's Chromium browser — only needed to actually run the write-back
+  scraper against a real site, not to run the unit tests
+
+### Installation
+
+```bash
+cd backend
+npm ci
+```
+
+### Configuration
+
+```bash
+cd backend
+cp .env.example .env
+# then fill in GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET / ASSIGNR_API_TOKEN /
+# ARBITER_USERNAME / ARBITER_PASSWORD / REFINSIGHT_USERNAME / REFINSIGHT_PASSWORD
+# as needed for the features you're using - see MANUAL_TODOS.md for how to
+# obtain each value. Never commit `.env`; only `.env.example` is tracked.
+```
+
+### Running it
+
+Start the calendar read-out server (serves the merged `.ics` feed):
+
+```bash
+cd backend
+npm start        # equivalent to: npm run dev
+```
+
+See "Running write-back" below for the separate platform write-back script.
+
 ## Running write-back
 
 ```bash
