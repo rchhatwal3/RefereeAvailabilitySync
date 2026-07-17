@@ -9,6 +9,12 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    # Unit tests are pure functions - they never launch a browser. Skip the
+    # Playwright browser download so `npm ci` stays fast and CI never needs
+    # to fetch Chromium. Browsers are only installed when actually running
+    # the scraper (npx playwright install), never in this job.
+    env:
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
     defaults:
       run:
         working-directory: backend
